@@ -120,6 +120,8 @@ mod ast;
 pub mod config;
 mod engine;
 mod eval;
+#[cfg(not(feature = "no_float"))]
+mod float_math;
 mod func;
 mod module;
 mod optimizer;

@@ -16,7 +16,7 @@ use std::any::TypeId;
 use std::prelude::v1::*;
 
 #[cfg(not(feature = "no_float"))]
-use crate::FLOAT;
+use crate::{float_math::FloatMath, FLOAT};
 
 #[cfg(not(feature = "no_float"))]
 #[cfg(feature = "no_std")]
@@ -157,7 +157,7 @@ pub fn get_builtin_binary_op_fn(op: &Token, x: &Dynamic, y: &Dynamic) -> Option<
                 Multiply            => impl_op!(FLOAT => $xx * $yy),
                 Divide              => impl_op!(FLOAT => $xx / $yy),
                 Modulo              => impl_op!(FLOAT => $xx % $yy),
-                PowerOf             => impl_op!(FLOAT => $xx.powf($yy as FLOAT)),
+                PowerOf             => impl_op!(FLOAT => $xx.pow($yy as FLOAT)),
 
                 #[cfg(feature = "unchecked")]
                 EqualsTo            => impl_op!(FLOAT => $xx == $yy),
@@ -758,7 +758,7 @@ pub fn get_builtin_op_assignment_fn(op: &Token, x: &Dynamic, y: &Dynamic) -> Opt
                 MultiplyAssign  => impl_op!($x *= $yy),
                 DivideAssign    => impl_op!($x /= $yy),
                 ModuloAssign    => impl_op!($x %= $yy),
-                PowerOfAssign   => impl_op!($x => $xx.powf($yy as $x)),
+                PowerOfAssign   => impl_op!($x => $xx.pow($yy as $x)),
                 _               => None,
             }
         }

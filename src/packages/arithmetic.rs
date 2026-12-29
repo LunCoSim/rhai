@@ -4,6 +4,8 @@ use std::convert::TryFrom;
 #[cfg(feature = "no_std")]
 use std::prelude::v1::*;
 
+#[cfg(not(feature = "no_float"))]
+use crate::float_math::FloatMath;
 #[cfg(feature = "no_std")]
 #[cfg(not(feature = "no_float"))]
 use num_traits::Float;
@@ -297,7 +299,7 @@ mod f32_functions {
         }
         #[rhai_fn(name = "**")]
         pub fn pow_f_f(x: f32, y: f32) -> f32 {
-            x.powf(y)
+            FloatMath::pow(x, y)
         }
 
         #[rhai_fn(name = "+")]
@@ -380,7 +382,7 @@ mod f32_functions {
             )))
         } else {
             #[allow(clippy::cast_possible_truncation, clippy::unnecessary_cast)]
-            Ok(x.powi(y as i32))
+            Ok(FloatMath::pow_int(x, y as i32))
         }
     }
 }
@@ -412,7 +414,7 @@ mod f64_functions {
         }
         #[rhai_fn(name = "**")]
         pub fn pow_f_f(x: f64, y: f64) -> f64 {
-            x.powf(y)
+            FloatMath::pow(x, y)
         }
 
         #[rhai_fn(name = "+")]
